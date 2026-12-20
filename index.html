@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pelicans Fan Guide</title>
+<meta name="claude:search" content="A fan's guide website for the New Orleans Pelicans and a Pelicans Discord community. It has the current team record, a fan-written team timeline and server history with photos, the server's rules and info (punishments, rights, roles, channel guide), and a glossary of advanced stat sites like Dunks and Threes, explaining EPM and other metrics. Clean, Apple-style layout in Pelicans navy and gold.">
+<link rel="icon" href="wings.png">
+<meta name="description" content="A fan's guide to the New Orleans Pelicans and the Pelicans Discord: team history, server history, rules, and the advanced stats our community uses.">
+<meta property="og:title" content="Pelicans Fan Guide">
+<meta property="og:description" content="Your guide to New Orleans Pelicans fandom, built for the Pelicans Discord.">
+<meta property="og:image" content="team.jpg">
+<meta name="theme-color" content="#0c2340">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Apple-style: system font, generous white space, flat gray panels, navy + gold used sparingly. */
+:root{color-scheme:light dark;--navy:#0c2340;--gold:#b4975a;--red:#c8102e;--bg:light-dark(#fff,#000);--alt:light-dark(#f5f5f7,#111214);--ink:light-dark(#1d1d1f,#f5f5f7);--mute:light-dark(#6e6e73,#a1a1a6);--line:light-dark(#e5e5ea,#2c2c2e);--link:light-dark(#0c2340,#d8bf8a);--ok:light-dark(#1f7a44,#4cd27f);--no:light-dark(#c8102e,#ff6b7d);--font:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Inter","Helvetica Neue",Arial,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--font);overflow-x:clip;-webkit-font-smoothing:antialiased;letter-spacing:-.011em}
+h1,h2,h3{margin:0;font-weight:700;letter-spacing:-.025em;line-height:1.1}
+a{color:inherit}img{display:block;max-width:100%}button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:6px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 clamp(18px,4vw,32px)}
+.narrow{max-width:720px;margin:0 auto}
+.ph{color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- HEADER + SEASON STRIP -->
+<style>
+.top{position:sticky;top:0;z-index:50;background:var(--navy);color:#fff}
+.top .wrap{display:flex;align-items:center;gap:16px;height:56px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:600;font-size:17px;white-space:nowrap}
+.brand img{width:34px}
+.nav{display:flex;gap:2px;margin-left:auto}
+.nav a{text-decoration:none;padding:6px 12px;border-radius:999px;font-size:14px;color:rgba(255,255,255,.75)}
+.nav a:hover{color:#fff}
+.nav a[aria-current=page]{color:#fff;background:rgba(255,255,255,.14)}
+.menu{display:none;margin-left:auto;width:44px;height:44px;border:0;background:none;color:#fff}
+.season{background:linear-gradient(90deg,#0a1d36,#102c52);color:#fff;border-top:1px solid rgba(255,255,255,.08);border-bottom:3px solid var(--gold)}
+.season .wrap{display:flex;align-items:stretch;gap:0;padding-top:10px;padding-bottom:10px;overflow-x:auto;scrollbar-width:none}
+.season .wrap::-webkit-scrollbar{display:none}
+.st{flex:none;padding:0 18px;border-left:1px solid rgba(255,255,255,.12);display:flex;flex-direction:column;justify-content:center}
+.st:first-child{padding-left:0;border-left:0}
+.st small{font-size:11px;font-weight:600;color:rgba(255,255,255,.55);letter-spacing:.02em}
+.st b{font-size:18px;font-weight:700;letter-spacing:-.02em;color:#fff;line-height:1.25}
+.st b em{font-style:normal;color:var(--gold)}
+.st .sh{display:none}
+.st b i{font-style:normal;font-size:13px;font-weight:500;color:rgba(255,255,255,.6)}
+.dots{display:flex;gap:4px;margin-top:5px}
+.dots span{width:9px;height:9px;border-radius:50%;background:#ff6b7d}
+.dots span.w{background:#4cd27f}
+.st b .w{color:#4cd27f}.st b .l{color:#ff6b7d}
+.st.asof{flex:none;white-space:nowrap;margin-left:auto;border-left:0;font-size:12px;color:rgba(255,255,255,.5);text-align:right}
+@media(max-width:700px){
+.season{border-bottom-width:2px}
+.season .wrap{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;padding-top:7px;padding-bottom:6px;gap:0;overflow:visible}
+.st{padding:0 0 0 9px}.st:first-child{padding-left:0}
+.st small{font-size:10px;white-space:nowrap}
+.st b{font-size:14px;white-space:nowrap}
+.st b i{font-size:11px}
+.st .pi,.dots,.st .fl{display:none}
+.st .sh{display:inline}
+.st.asof{grid-column:1/-1;text-align:left;margin:3px 0 0;padding:0;font-size:10px;border:0}
+}
+@media(max-width:860px){
+.menu{display:grid;place-items:center}
+.nav{display:none;position:absolute;top:56px;left:0;right:0;flex-direction:column;gap:0;background:var(--navy);padding:6px 18px 14px}
+.nav.open{display:flex}
+.nav a{padding:13px 2px;font-size:17px;border-radius:0;border-bottom:1px solid rgba(255,255,255,.08)}
+.nav a[aria-current=page]{background:none;color:var(--gold)}
+}
+</style>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#home"><img src="wings.png" alt="" width="34" height="34"><span>Pels Fan Guide</span></a>
+    <button class="menu" id="menu" aria-label="Menu" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <nav class="nav" id="nav" aria-label="Main"></nav>
+  </div>
+</header>
+<div class="season"><div class="wrap" id="season"></div></div>
+
+<main>
+
+<!-- HOME -->
+<style>
+.view{display:none}
+.view.on{display:block}
+.hero{background:var(--navy);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:48px;align-items:center;padding-top:64px;padding-bottom:72px}
+.hero h1{font-size:clamp(36px,4.6vw,54px)}
+.hero p{font-size:18px;color:rgba(255,255,255,.75);margin:18px 0 28px;max-width:44ch}
+.hero .photo{border-radius:20px;overflow:hidden;aspect-ratio:16/10}
+.hero .photo img{width:100%;height:100%;object-fit:cover;object-position:center 20%}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:999px;font-weight:600;font-size:16px;text-decoration:none}
+.btn.gold{background:var(--gold);color:var(--navy)}
+.btn.line{color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+.btn.dark{background:var(--navy);color:#fff}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr;gap:28px;padding-top:28px;padding-bottom:48px}.hero .photo{order:-1}}
+.sec{padding:72px 0}
+.sec>.wrap>h2{font-size:clamp(28px,3.6vw,40px);margin-bottom:28px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 24px}
+.card{text-decoration:none;display:flex;flex-direction:column;gap:14px}
+.card .th{aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:var(--navy)}
+.card .th img{width:100%;height:100%;object-fit:cover;transition:transform .4s ease}
+.card .th.fit img{object-fit:contain;padding:5%}
+.card:hover .th img{transform:scale(1.03)}
+.card .th.tile{display:grid;place-items:center;color:var(--gold);font-size:clamp(22px,3vw,32px);letter-spacing:-.02em;text-align:center;padding:0 16px}
+.card h3{font-size:22px}
+.card p{margin:4px 0 0;color:var(--mute);font-size:16px}
+.card:hover h3{color:var(--link)}
+@media(max-width:640px){.cards{grid-template-columns:1fr}}
+</style>
+<section class="view" id="v-home">
+  <div class="hero"><div class="wrap">
+    <div>
+      <h1>Your Guide to New Orleans Pelicans Fandom</h1>
+      <p>Built for the Pelicans Discord but open to every Pels fan. This guide will help you understand the team's history, the server basics, and a breakdown of the advanced stats our community uses.</p>
+      <div class="btns"><a class="btn gold" href="#timeline">Read the Team History</a><a class="btn line joinLink" href="#">Join the Server ↗</a></div>
+    </div>
+    <div class="photo"><img src="team.jpg" alt="Three Pelicans players in home jerseys" width="1600" height="900"></div>
+  </div></div>
+  <div class="sec"><div class="wrap">
+    <h2>Inside the Guide</h2>
+    <div class="cards" id="sections"></div>
+  </div></div>
+</section>
+
+<!-- SHARED PAGE PARTS -->
+<style>
+.phead{padding:64px 0 8px}
+.phead h1{font-size:clamp(38px,5vw,56px)}
+.phead .sub{font-size:21px;color:var(--mute);margin:10px 0 0;line-height:1.4}
+.upd{display:block;margin-top:14px;font-size:13px;color:var(--mute)}
+.notice{margin:28px 0 0;padding:18px 20px;border-radius:14px;background:var(--alt);font-size:16px;color:var(--ink)}
+.notice b{font-weight:600}
+/* articles */
+.art{padding:8px 0 80px}
+.chap{padding-top:48px;margin-top:48px;border-top:1px solid var(--line)}
+.chap:first-child{margin-top:40px}
+.kick{font-size:14px;font-weight:600;color:var(--gold)}
+.chap h2{font-size:clamp(28px,3.6vw,36px);margin:6px 0 20px}
+.art p{margin:0 0 20px;font-size:18px;line-height:1.7}
+.fig{margin:28px auto;max-width:560px}
+.fig img{width:100%;height:auto;border-radius:12px}
+.fig figcaption{font-size:14px;color:var(--mute);margin-top:8px;line-height:1.45}
+.phead .kick{display:block;margin-bottom:8px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:28px 0 8px}
+.facts div{padding:18px;border-radius:14px;background:var(--alt)}
+.facts b{display:block;font-size:32px;font-weight:700;letter-spacing:-.03em;line-height:1.1;color:var(--ink)}
+.facts span{font-size:14px;color:var(--mute)}
+.toc{margin:32px 0 0;padding:20px 22px;border-radius:14px;background:var(--alt)}
+.toc p{margin:0 0 6px;font-size:13px;font-weight:600;color:var(--mute)}
+.toc ol{margin:0;padding-left:22px}
+.toc li{padding:3px 0;color:var(--mute)}
+.toc button{background:none;border:0;padding:0;text-align:left;font-size:16px;color:var(--link)}
+.toc button:hover{text-decoration:underline}
+.fig.portrait{max-width:340px}
+.shot{margin:24px 0}
+.shot img{width:100%;height:auto;border-radius:12px;display:block;box-shadow:0 0 0 1px var(--line)}
+.shot img+img{margin-top:10px}
+.shot figcaption{font-size:14px;color:var(--mute);margin-top:8px;line-height:1.45}
+#svart .chap{padding-top:36px;margin-top:36px}
+#svart .chap h2{font-size:24px;margin:4px 0 12px}
+.nm{padding:56px 0 80px;margin-top:48px;border-top:1px solid var(--line)}
+.nm h2{font-size:clamp(28px,3.6vw,36px);margin-bottom:20px}
+.nm ol{list-style:none;counter-reset:n;margin:0;padding:0}
+.nm li{counter-increment:n;display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;padding:16px 0;border-top:1px solid var(--line);font-size:17px}
+.nm li::before{content:counter(n);font-weight:700;color:var(--gold)}
+.nm li a{color:var(--link);font-weight:600}
+</style>
+
+<section class="view" id="v-timeline">
+  <div class="wrap narrow">
+    <div class="phead">
+      <p class="kick">Team History</p>
+      <h1>A Fan's History of the New Orleans Pelicans</h1>
+      <span class="upd upd-t"></span>
+      <div class="notice"><b>A note before you read.</b> This history is written by a fan. I tried to be as objective as possible, but there's no getting around some bias. You won't find a lot of this info on Wikipedia, but it contains many of the most important things diehards think about when it comes to the team and their fandom.</div>
+    </div>
+    <div class="art">
+      <div id="tlintro"></div>
+      <nav class="toc" aria-label="Chapters"><p>Chapters</p><ol id="toc"></ol></nav>
+      <div id="tlart"></div>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="v-server">
+  <div class="wrap narrow">
+    <div class="phead">
+      <h1>Server History</h1>
+      <p class="sub">Pelicans Discord server history from October 2018 until now</p>
+      <span class="upd upd-t"></span>
+    </div>
+    <div class="notice"><b>New to the Pelicans?</b> Read the <a href="#timeline" style="color:var(--link);font-weight:600">Team History</a> first. A lot of what happens in the server makes more sense once you know the team's story.</div>
+    <div class="art" id="svart"></div>
+    <section class="nm" id="sv-new"><h2>What New Members Should Know</h2><ol id="newm"></ol></section>
+  </div>
+</section>
+
+<!-- RULES & SERVER INFO -->
+<style>
+.rtop{background:var(--navy);color:#fff;padding:40px 0 44px;text-align:center}
+.rtop img{width:min(560px,100%);height:auto;margin:0 auto}
+.rtop p{max-width:52ch;margin:22px auto 0;color:rgba(255,255,255,.8)}
+.rtop .upd{color:rgba(255,255,255,.5)}
+.tabs{position:sticky;top:56px;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.tabs .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding-top:8px;padding-bottom:8px}
+.tabs .wrap::-webkit-scrollbar{display:none}
+.tabs button{flex:none;min-height:36px;padding:0 14px;border-radius:999px;border:0;background:none;font-size:14px;color:var(--mute)}
+.tabs button:hover{color:var(--ink)}
+.tabs button.act{background:var(--alt);color:var(--ink);font-weight:600}
+.blk{padding-top:64px}
+.blk>h2{font-size:clamp(28px,3.6vw,36px);margin-bottom:8px}
+.blk>.lead{color:var(--mute);margin:0 0 24px}
+.rule{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;padding:20px 0;border-top:1px solid var(--line)}
+.rule .n{font-weight:700;font-size:18px;color:var(--gold);line-height:1.6}
+.rule p{margin:0}
+.ex{margin-top:12px;padding:12px 16px;border-radius:12px;background:var(--alt);font-size:15px;display:flex;flex-direction:column;gap:6px}
+.ex b{font-weight:600}
+.ex .y b{color:var(--ok)}.ex .x b{color:var(--no)}.ex .i b{color:var(--mute)}
+.grp{font-size:14px;font-weight:600;color:var(--mute);margin:36px 0 4px}
+.men{display:inline-block;padding:0 5px;border-radius:5px;background:light-dark(#e6e8fd,#2b2f57);color:light-dark(#3940b8,#c7cbff);font-weight:500;white-space:nowrap}
+.men.admin{background:light-dark(#fde6e9,#4a1f28);color:light-dark(#b3122c,#ff9aa8)}
+.plist{border-top:1px solid var(--line)}
+.prow{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.prow b{font-weight:600}
+.rights{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.rights li{padding:14px 0;border-bottom:1px solid var(--line)}
+.lv{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.lv .l{font-weight:600;color:var(--mute);font-size:15px}
+.role{display:inline-block;padding:1px 8px;border-radius:6px;font-weight:600;color:var(--c);background:#1e2235;white-space:nowrap}
+.lv .p{color:var(--mute);font-size:15px;margin-left:8px}
+.sub2{font-size:19px;font-weight:600;margin:40px 0 8px}
+.ch{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr);gap:16px;padding:12px 0;border-top:1px solid var(--line);font-size:16px}
+.ch>b{font-weight:600}
+code{font:500 14px ui-monospace,"SF Mono",Menlo,monospace;background:var(--alt);border-radius:6px;padding:1px 6px}
+.q{border-top:1px solid var(--line)}
+.q summary{list-style:none;cursor:pointer;padding:16px 0;display:flex;justify-content:space-between;gap:16px;font-weight:600}
+.q summary::-webkit-details-marker{display:none}
+.q summary span{color:var(--mute);font-weight:400;transition:transform .2s}
+.q[open] summary span{transform:rotate(45deg)}
+.q p{margin:0 0 16px;color:var(--mute)}
+.mods p{margin:0 0 14px}
+.join{margin-top:48px;padding:32px;border-radius:20px;background:var(--alt);text-align:center}
+.join p{margin:0 0 18px;color:var(--mute)}
+@media(max-width:600px){.prow,.ch{grid-template-columns:1fr;gap:2px}}
+</style>
+<section class="view" id="v-rules">
+  <div class="rtop"><div class="wrap">
+    <img src="banner-rules.webp" alt="Rules" width="1400" height="400">
+    <p>By joining this Discord server, you agree to the rules below. Please make sure you're familiar with them before you start chatting.</p>
+    <span class="upd upd-t"></span>
+  </div></div>
+  <nav class="tabs" aria-label="Sections"><div class="wrap" id="tabs"></div></nav>
+  <div class="wrap narrow" style="padding-bottom:80px">
+    <div class="blk" id="r-rules"><h2>The Rules</h2><div id="ruleList"></div></div>
+    <div class="blk" id="r-punish"><h2>Punishments</h2><p class="lead">Warnings add up over the season.</p><div id="punish"></div></div>
+    <div class="blk" id="r-rights"><h2>Your Rights</h2><div id="rights"></div></div>
+    <div class="blk" id="r-roles"><h2>Roles</h2><p class="lead">Level roles are earned by chatting (spam doesn't count). Check your level with <code>s.rank</code>, the leaderboard with <code>s.top</code>, and XP to your next role with <code>s.levels</code>, all in <span class="men">#bot-spam</span>.</p><div id="levels"></div><p class="sub2">Other Roles</p><div id="oroles"></div></div>
+    <div class="blk" id="r-channels"><h2>Channel Guide</h2><div id="channels"></div></div>
+    <div class="blk mods" id="r-mods"><h2>About the Mods</h2>
+      <p>Every mod here is a Pelicans fan, same as you, and every one of them is a volunteer. Nobody gets paid to do this. They're here because they care about the team and this community.</p>
+      <p>This server has been around for a long time, so the mods have seen just about everything. When a situation isn't spelled out word for word in the rules, they'll use their best judgment.</p>
+      <p>If you think a mod got it wrong, you can always appeal by messaging <span class="men">@DM To Report</span>.</p>
+    </div>
+    <div class="join"><p>Questions or concerns? Feel free to ask any moderator. Go Pels.</p><a class="btn dark joinLink" href="#">Join the Server ↗</a></div>
+  </div>
+</section>
+
+<!-- GLOSSARY -->
+<style>
+.per{margin-top:28px;padding:18px 20px;border-radius:14px;background:var(--alt);font-size:16px}
+.site{margin-top:20px;padding:24px;border-radius:18px;background:var(--alt)}
+.site:first-child{margin-top:36px}
+.site .hd{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
+.site h2{font-size:24px}
+.site .hd a{font-size:15px;font-weight:600;color:var(--link);text-decoration:none;white-space:nowrap}
+.site .hd a:hover{text-decoration:underline}
+.site .use{margin:6px 0 16px;color:var(--mute)}
+.site .use:last-child{margin-bottom:0}
+.site dl{margin:0}
+.site dl div{display:grid;grid-template-columns:170px minmax(0,1fr);gap:16px;padding:12px 0;border-top:1px solid var(--line)}
+.site dt{font-weight:600}
+.site dt span{display:block;font-size:13px;font-weight:400;color:var(--mute)}
+.site dd{margin:0;font-size:16px}
+@media(max-width:560px){.site{padding:20px}.site dl div{grid-template-columns:1fr;gap:4px}}
+</style>
+<section class="view" id="v-glossary">
+  <div class="wrap narrow" style="padding-bottom:80px">
+    <div class="phead">
+      <h1>Glossary</h1>
+      <p class="sub">Links to helpful advanced stats many people on the server use</p>
+      <span class="upd upd-t"></span>
+    </div>
+    <div id="sites"></div>
+  </div>
+</section>
+
+</main>
+
+<style>
+footer{border-top:1px solid var(--line);padding:24px 0 32px;font-size:13px;color:var(--mute)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer a{text-decoration:none}footer a:hover{color:var(--ink)}
+</style>
+<footer><div class="wrap"><span class="upd-t"></span><a href="#" id="toTop">Back to Top ↑</a></div></footer>
+
+<script>
+{
+/* ================= CONTENT: edit everything here ================= */
+const UPDATED='December 2026';
+const SERVER_LINK='https://discord.gg/pelicans';
+// Fallback stats. On GitHub, season.json updates these automatically every few hours
+// last10Games: oldest to newest, W or L
+const SEASON={label:'2026–27 Record',record:'8–21',west:'12th',gbPlayoffs:'9',gbPlayIn:'7',last10:'3–7',last10Games:'WLWLLLWLLL',asOf:'As of Dec 19, 2026'};
+
+const PAGES=[
+  {id:'home',label:'Home'},
+  {id:'timeline',label:'Team History',img:'hornets-court.jpg',d:"The team's history from a fan perspective"},
+  {id:'server',label:'Server History',img:'logo-red.jpg',fit:1,bg:'#e11135',d:'Pelicans Discord server history from October 2018 until now'},
+  {id:'rules',label:'Rules & Server Info',img:'banner-rules.webp',fit:1,bg:'#0c2340',d:'Rules, punishments, roles, and the channel guide'},
+  {id:'glossary',label:'Glossary',img:'glossary.jpg',d:'Links to helpful advanced stats many people on the server use'}
+];
+
+/* Articles: each chapter is a list of blocks in order.
+   {p:'text'}  paragraph
+   {img:'file.jpg', cap:'caption'}  photo
+   {say:'quoted message', who:'Username, date'}  quote from the server */
+const P='Paragraph text goes here.';
+const TL_INTRO=["The Pelicans have a complicated history, which has made Pelicans fans approach the team in a very unique way. In the team's 24 years in New Orleans, they've never gone past the second round of the playoffs, their best players have asked to leave over and over, and the fans have spent a lot of that time wondering if the team will be moved. In the current space, there is a lot you should know about what it means to be a Pelicans fan."];
+const TIMELINE=[
+  {kick:'2002 to 2005',title:'How New Orleans Got a Team',blocks:[
+    {p:"New Orleans actually did have an NBA team at one point. The Jazz started there in 1974, but they had a bad lease at the Superdome (the Saints' football stadium in New Orleans), the city charged a high tax on tickets, and they lost around $5 million over five years. So the owner moved them to Salt Lake City in 1979."},
+    {img:'hornets-court.jpg',cap:'The Hornets\' home court at the New Orleans Arena'},
+    {p:"Basketball didn't come back until 2002, when the Charlotte Hornets moved here. Charlotte fans had turned on owner George Shinn after he was accused of sexual assault and after he let Alonzo Mourning and Larry Johnson go rather than pay them. He moved the team to New Orleans hoping to make more money and had no connection to the city. The first few years weren't anything special, and by 2004-05 the Hornets were last in the league in attendance."}]},
+  {kick:'2005 to 2007',title:'Katrina and Oklahoma City',blocks:[
+    {p:"When Katrina hit in 2005, the levees broke and around 80 percent of the city ended up under water. A year later, a lot of people still hadn't been able to come home. With the city basically a ghost town, the Hornets spent the next two seasons playing most of their home games in Oklahoma City. When they finally played a home game in New Orleans again in March 2006, it was the first pro sports event in the city since the storm, and it sold out."},
+    {img:'katrina-aerial.jpg',cap:'The Superdome and the New Orleans Arena after Katrina'},
+    {p:"The problem was that the team did really well in Oklahoma City, drawing nearly 4,000 more fans per night than it had in New Orleans, and Shinn was publicly considering just staying there. The Hornets came back for good in 2007-08, but that was one of the first times fans really started to worry about losing the team, and that worry never really went away, especially after so many had abandoned the city after Katrina."}]},
+  {kick:'2007 to 2011',title:'Chris Paul',blocks:[
+    {p:"Chris Paul (drafted in 2005) is by far the best player in franchise history. The 2007-08 season was a huge moment for the city, which was still rebuilding after Katrina. The Hornets finished 56-26, Paul finished second in MVP voting, and we were up 3-2 in the Western Conference Semifinals on the defending champion Spurs before losing Game 7 at home. That's still by far the closest we've ever come to winning a championship."},
+    {img:'cp3-playoffs.jpg',cap:'Chris Paul before a Hornets playoff game'},
+    {p:"This level of success, even though we were still far from winning a championship, did not last. The following year, they lost to Denver by 58 in a playoff game, one of the worst playoff losses ever. Shinn was having money problems and wanted to move the team again, so the NBA bought it from him in 2010. The league owned the team for about a year and a half in one of the weirdest situations in NBA history. Around then, Paul was saying he'd be open to a trade if the team didn't show it was serious about winning. In 2011, the Hornets agreed to send him to the Lakers, but Commissioner David Stern, who was in effect the team's owner, blocked the trade in what is still a confusing situation. A week later, Paul was traded to the Clippers."},
+    {p:"Paul loved New Orleans, and the fans loved him. But Pelicans fans care a lot about whether players actually want to be here. After all the people who left the city following Katrina, it's painful to see players leave too. Some fans still hate him, while others think he's the best player the team has ever had."}]},
+  {kick:'2012 to 2019',title:'The Bensons and Anthony Davis',blocks:[
+    {p:"In 2012, Tom Benson (the Saints owner and one of the richest people in New Orleans) bought the team for $338 million. He didn't really care about basketball, but if he hadn't bought it, the team likely would have moved, and owning an NBA team is very profitable. From the moment he bought it, the Pelicans lived in the shadow of the Saints. Benson put Saints GM Mickey Loomis, a football executive who had never run a basketball team, in charge of basketball operations. GM Dell Demps handled the day-to-day work but reported to Loomis. Benson also renamed the team the Pelicans, which the rest of the country made fun of. A lot of people felt the basketball team was just something the Saints owned."},
+    {img:'benson.jpg',cap:'Tom Benson announcing the name change to the Pelicans'},
+    {p:"The team got off to a great start under Benson's ownership by winning the draft lottery to get Anthony Davis, who had just won a national title at Kentucky and quickly became one of the best players in the league. However, ownership wasn't really investing in the basketball side. The medical staff and facilities were way behind, and the team was constantly hurt. In 2017, after Davis had become one of the league's best players, they traded for DeMarcus Cousins in a widely applauded move, and Davis and Cousins were one of the best big-man duos in the league until Cousins tore his Achilles. They still swept Portland in 2018, and the fans were ecstatic that whole series. Golden State destroyed them in the next round, but it was a very optimistic time. That summer, Cousins walked away. They had offered him two years and $40 million during the season, and he said no. Then in free agency, he said the Pels never made him an offer and signed a one-year, $5.3 million deal with the Warriors."},
+    {img:'ad-jrue.jpg',cap:'Anthony Davis and Jrue Holiday pointing at Jusuf Nurkic in an iconic moment from the 2018 sweep of the Blazers'},
+    {p:"In January 2019, Davis's agent went public with a trade request. Everyone knew Davis wanted to play with LeBron in Los Angeles, which killed the team's leverage and derailed the season. He showed up to the final home game of the season in a T-shirt that said \"That's All Folks\" (the Looney Tunes sign-off), and he never officially thanked the city of New Orleans. He's the most hated player in franchise history and was booed every time he touched the ball when he came back with the Lakers, and he still often gets booed to this day."}]},
+  {kick:'2019 to 2024',title:'The Zion Era',blocks:[
+    {p:"Then the Pels got lucky again, winning the 2019 lottery with a 6 percent chance and taking Zion Williamson, the most hyped draft prospect since LeBron James. The Pels traded Davis to the Lakers for Brandon Ingram, Lonzo Ball, Josh Hart, and three first-round picks. That was the most optimistic the fanbase had ever been. Gayle Benson, who took over after Tom died in 2018, finally got serious. She hired David Griffin to run the team, Trajan Langdon as GM, and Aaron Nelson (one of the most respected trainers in the league) from Phoenix. She also paid for a multimillion-dollar renovation of the practice facility."},
+    {img:'zion.jpg',cap:'Zion Williamson on draft night in 2019',portrait:1},
+    {p:"But the pressure from ownership to win right away meant they never built the way a real rebuild should go. A true rebuild means being bad for a while, getting high picks, and letting young players develop. The Pels were always trying not to be bad, ended up bad anyway, and never got those high picks. Zion Williamson also never reached his full potential due to a combination of injuries and a lack of discipline when it came to maintaining his health."},
+    {p:"There were still some great moments. The 2021-22 team started 1-12 and still made the playoffs, the whole arena was chanting for undrafted rookie Jose Alvarado, and the Pels pushed the top-seeded Suns to six games in front of one of the best crowds in the league. In December 2022, they won seven in a row and were briefly the No. 1 seed in the West. Then Zion hurt his hamstring in January, had a few setbacks, and never came back that season. In 2023-24, they won 49 games, but Zion got hurt again in the play-in, and Oklahoma City swept them."}]},
+  {kick:'2024 to Now',title:'Everything Falls Apart',blocks:[
+    {p:"That summer, Griffin, probably feeling pressure about his job, traded Dyson Daniels and two first-round picks for Dejounte Murray. Murray broke his hand on opening night and then tore his Achilles in January. Meanwhile, Daniels won Most Improved Player in Atlanta and finished second in Defensive Player of the Year voting. The Pels went 21-61."},
+    {p:"Benson fired Griffin and replaced him almost right away with Joe Dumars. Dumars won a title as a Pistons executive in 2004, but Detroit missed the playoffs in each of his last five seasons there, and he'd been out of team front offices for years. He's also known for being out of touch with how teams are run today. A lot of people feel he got the job because he's close to the right people in Benson's circle, and that Benson just didn't want to manage the team anymore. He's basically the de facto owner now. He hired Troy Weaver as GM, and under Weaver, the Pistons had set an NBA record with 28 straight losses. Since then, the whole organization has felt behind the rest of the league, like when it let go of analytics staff while other teams are adding more. Other teams' front offices think the Pels are a joke."},
+    {img:'dumars.jpg',cap:'Joe Dumars (left), Jordan Dumars (middle), and Troy Weaver (right)'},
+    {p:"The Queen trade is what made the Pels a national laughingstock. They traded an unprotected 2026 first-round pick to move up 10 spots for Queen, and that pick ended up eighth. They also traded CJ McCollum for Jordan Poole's bigger contract, even though Poole is widely considered to be a worse player. They kept Willie Green going into the season, then fired him after a 2-10 start, which got people asking why he wasn't just let go in the summer."},
+    {img:'fears-queen.jpg',cap:'Jeremiah Fears (left) and Derik Queen (right), the building blocks for the future'},
+    {p:"Now, 2026 is looking like the lowest point yet. Murray requested a trade and said every player on the team was struggling mentally. Trey Murphy reportedly wanted out before he was traded, and there are reports that other players want out as well. There are even reports of Dumars' son partying with the young players, including going to the players' hotel floor late at night before a road game."}]},
+  {kick:'Today',title:'Ownership and the Fear of Losing the Team',blocks:[
+    {p:"On top of everything else, the relocation talk is back. The arena lease runs out in 2029, the team and the state are fighting over who pays for renovations, and cities like Louisville, Nashville, and Kansas City have come up. Benson says she isn't selling, but a lot of fans think she's using those cities as leverage to get the state to pay, and it's gross to a lot of fans that she would even think of doing that. A lot of fans feel the team won't be any good until she's gone, but there are no signs of her selling the team anytime soon."}]}
+];
+const SERVER=[
+  {kick:'October 22, 2018',title:'The Beginning',blocks:[
+    {p:"The server was started on October 22, 2018 as an extension of the r/NOLAPelicans subreddit, so fans could talk in real time instead of through Reddit posts. In those first months, it was just a few regulars."},
+    {shot:['s01.webp'],w:[1386],cap:'The entire chat from the day Dell Demps was fired, February 15, 2019.'}]},
+  {kick:'May 14, 2019',title:'Lottery Night',blocks:[
+    {p:"Even when the Pels won the draft lottery on May 14, 2019, with only a 6 percent chance, the chat stayed small."},
+    {shot:['s02.webp'],w:[544],cap:'Lottery night, May 14, 2019.'}]},
+  {kick:'January 23, 2020',title:'Zion Grows the Server',blocks:[
+    {p:"Zion is what grew the server. The mods started promoting it on Reddit, Pelicans Instagram pages, and Pelicans forums, and members kept coming in through his debut in January 2020."},
+    {shot:['s03.webp'],w:[1034],cap:'Zion\'s debut, January 23, 2020.'}]},
+  {kick:'April 28, 2022',title:'Becoming a Community',blocks:[
+    {p:"The 2021-22 season is when the server really felt like a community. The Pels started 1-12, made the playoffs anyway, and pushed the top-seeded Suns to six games."},
+    {shot:['s04.webp'],w:[1296],cap:'Minutes after being eliminated by the Suns in Game 6, April 28, 2022.'}]},
+  {kick:'December 11, 2022',title:'Number One in the West',blocks:[
+    {p:"That optimism peaked in December 2022, when the Pels won seven straight and took over first place in the West."},
+    {shot:['s05.webp','s06.webp'],w:[890,1830],cap:'December 11, 2022. The Pels didn\'t make the playoffs that season.'}]},
+  {kick:'January 3, 2023',title:'Zion\'s Hamstring',blocks:[
+    {p:"Three weeks later, Zion hurt his hamstring. He didn't come back that season, and the Pels lost in the play-in."},
+    {shot:['s07.webp'],w:[1754],cap:'The night Zion hurt his hamstring, January 3, 2023.'}]},
+  {kick:'April 16, 2024',title:'The Lakers Play-In',blocks:[
+    {p:"The same thing happened in April 2024, when Zion got hurt late in a 40-point play-in game against the Lakers."},
+    {shot:['s08.webp','s09.webp'],w:[784,1610],cap:'Play-in against the Lakers, April 16, 2024.'}]},
+  {kick:'April 14, 2025',title:'The Dumars Hire',blocks:[
+    {p:"By 2025, the chat had gotten more cynical and more analytical. When the Pels moved to hire Joe Dumars in April, Shamit Dua, the writer most members trust, brought in what people around the league actually thought of him."},
+    {shot:['s10.webp','s11.webp'],w:[1778,1366],cap:'The Dumars hire, April 14, 2025.'}]},
+  {kick:'June 25, 2025',title:'The Derik Queen Trade',blocks:[
+    {p:"Two months later came the Derik Queen trade."},
+    {shot:['s12.webp'],w:[1124],cap:'The Derik Queen trade, June 25, 2025.'}]},
+  {kick:'November 15, 2025',title:'Willie Green Fired',blocks:[
+    {p:"Willie Green was finally fired 12 games into the next season."},
+    {shot:['s13.webp'],w:[590],cap:'Willie Green fired, November 15, 2025.'}]},
+  {kick:'Today',title:'The Server Now',blocks:[
+    {p:"These days the server doesn't really get advertised anymore. It doesn't need to be. It has around 3,700 members, and a core group keeps the chat going on game nights and off days."}]}
+];
+const NEW_MEMBERS=[
+  "If you want people to take your opinion seriously, back it up. Stats and concrete evidence go a long way here. The people everyone listens to are the ones who explain their thinking and, as a result, end up being right more often than not. You can still have hot takes. Just be ready to defend them.",
+  "You'll probably see Shamit Dua post in chat. He covers the team for the publication In The N.O., and a lot of members trust his reporting and his use of stats. If you want to understand how people in the server talk about the team, his work is a good place to start.",
+  "You don't have to be an expert to fit in. Nobody expects you to know every advanced stat or every bad trade the team has ever made. People mostly just want to see that you genuinely care about the team and about New Orleans. Fans here have watched a lot of players leave, so anyone who doesn't want to be in New Orleans, along with ownership, gets a lot of criticism.",
+  "You'll notice chat is pretty split. Some people always expect the worst, and some stay hopeful no matter what. Some fans even think the team needs to bottom out before ownership will change anything. Most people fall somewhere in the middle, and it changes from game to game.",
+  "Pay attention to how chat is feeling. The mood changes a lot depending on how the last game went. If everyone's happy after a win, it's not the time to trash a player, and after a bad loss, nobody needs more negativity piled on. Some people are super reactionary and change their opinion constantly, so don't get thrown off. The vibe of the team at any given moment really guides the vibe of the server.",
+  "A lot of what you'll see is people joking around. When your team loses this much, you have to laugh about it. Some of the jokes go back years, so don't stress if you don't get them right away. You'll pick them up the longer you're around.",
+  "Your role color just shows how much you post. It doesn't mean someone knows more than you or that people respect them more. The way to earn respect is by making good points. [[roles]] Some members have been here for years, and some have only been here for weeks or months. Some members who were once the most active have faded away and then come back, so if you're unaware of who somebody is, it may be helpful to go through their chat history.",
+  "The server has [[rules]], but the mods mostly use their own judgment. They joke around like everyone else, but they'll step in if things get out of hand.",
+  "Game nights are the busiest time in chat, especially in close games. But if you want to actually get to know people, show up on off days too. That's when the regular members are around and the conversations are more relaxed.",
+  "And it's not all Pelicans talk. The Saints and other sports channels are some of the busiest parts of the server. A lot of members stick around because of each other, not just the team, and that's a big part of what makes this place what it is. We are obviously a Pelicans community, but more than that, we are a community of people who have known each other for a long time and appreciate one another despite our differences in where we are from, age, and more."
+];
+
+/* Rules. [[report]] = @DM To Report, [[admin]] = @Head Admin, [[#name]] = channel
+   ex: y = fine, x = not okay, i = example */
+const RULES=[
+  {r:'There is to be no harassment of anyone here or over any other server to include personal and/or direct insults, including messages sent via PM. We are an "attack the argument, not the person" community. Users found to be harassing other individuals will result in either a hefty mute or ban, depending on severity.',ex:[['y','"That trade makes no sense"'],['x','"You\'re an idiot for liking that trade"']]},
+  {r:'The moderation team reserves the right to delete any comment that is deemed to be offensive (blatant racism, nazism, ableism, homophobia, wishing genuine injury on a player, etc.) as well as trolling. Repetitive deletions and/or severe single occurrences will result in a mute, or a ban depending on severity.',ex:[['y','"I hope he has an off night"'],['x','"I hope he tears his ACL" gets deleted']]},
+  {r:'The moderation team or the auto mod reserves the right to delete comments that are deemed to be spam (the same message repeatedly, excessive emotes, excessive characters, or a combination thereof). Spam violators will end up being muted for increasing lengths before a ban is discussed.',ex:[['y','Posting "LETS GOOOO" once'],['x','Posting it 10 times in a row']]},
+  {r:'The moderation team reserves the right to delete any comment that depicts pornographic, gory, and any other relevant explicit content. Repetitive deletions and/or severe single occurrences will result in a mute, or a ban depending on severity.',ex:[['i','Gruesome injury replays count as gore']]},
+  {r:'The moderation team reserves the right to end/redirect political discussions. If you wish to continue to discuss politics, do it in private or on another server.',ex:[['y','Talking about the arena lease'],['x','Arguing about political parties may get shut down']]},
+  {r:'No advertising of other servers without the permission of the mod team (this includes DM advertising as well). If you have any information about someone advertising their server in DMs, let a moderator know about it.',ex:[['x','Dropping your server\'s invite link without asking a mod']]},
+  {r:'Listen and follow warnings. Do not insult members of the moderation team. This includes all channels and DMs between members. If such a violation is brought to light, the person is subject to a mute/ban at the discretion of the mod team.'},
+  {r:'Do not share any personal information about others. You will not either publicly or privately, expose personal information of any person(s) of this server.',ex:[['x','Posting someone\'s real name, school, or photos without permission']]},
+  {r:'If you try to circumvent the rules/punishment, you will be banned.',ex:[['x','Using an alt account to talk while muted']]},
+  {r:'No mini-modding. Do not take it upon yourself to call things out. If you think a rule is being broken, simply send a message to the mod team via [[report]] depicting the situation along with a link to the message in question. A mod should only be pinged in chat channels in emergent situations. Violations of this rule will result in a warning followed by increasingly long mutes. Excessive violations may result in a ban.',ex:[['x','Replying "you\'re getting banned for that"'],['y','Reporting it to [[report]] instead']]},
+  {r:'If you are muted for breaking any of the rules above and you wish to petition the mute, DM the [[report]]. All appeals and questions regarding warnings/mutes shall be sent exclusively to Report Bot / Mod Mail. Absolutely <strong>DO NOT</strong> message any of the moderators via direct/private message. Doing so will result in a longer mute or possible ban on a case by case basis.',ex:[['x','DMing a mod "why did you mute me??" can get your mute extended'],['y','Messaging [[report]] to appeal']]},
+  {r:'<strong>Follow Discord\'s Terms of Service, Community Guidelines, and Community Server Guidelines.</strong> Violation of any of Discord\'s policy may result in actioning from the Trust &amp; Safety team.'},
+  {g:'Rules for Pelicans Fans'},
+  {r:'Please behave in other servers. It doesn\'t look good for us as a server and us as a fan base when another server lets us know about a salt fest conducted by a Pelicans fan. <strong>You will be banned from all NBA servers if you raid another server.</strong>',ex:[['x','Flooding a Lakers server with trash talk after a win']]},
+  {r:'Do not go crazy when a member of an opposing team enters the chat room. They are bound by the rules as well, and if they are in violation of them, the admin team will deal with them accordingly.',ex:[['i','A Thunder fan says "good game." Don\'t swarm them.']]}
+];
+
+const LADDER=[['3 warnings','You\'ll be reminded of the rules'],['5 warnings','24 hour mute, plus a reminder of the rules'],['7 warnings','Permanent ban']];
+
+const RIGHTS=[
+  {g:'Rights of Everyone',items:['All members have the right of appeal should they believe they were unfairly muted/banned.','All members have the right to report a member or members of the moderation team to [[report]] if they believe a moderator is overstepping their bounds. <strong>Report by messaging [[report]].</strong>','All members have the right to suggest rules, rights, and policies for the server in [[#suggestions]].','All members reserve the right to leave at any time for any reason <strong>(an exception is mute dodging; dodging a mute will result in a ban).</strong>']},
+  {g:'Rights of Non-Pelicans Fans',items:['All visitors have the right to be treated fairly on the server.','All visitors are protected from administrative discrimination purely based on team. If you feel a mute/ban stemmed from being a fan of another team, let a [[admin]] know.']}
+];
+
+const LEVELS=[[1,'Bench Player','#d5c8b0',''],[5,'Starter','#b6b8e2','Access to enter giveaways'],[15,'Superstar','#d96f86',''],[25,'MVP','#eea756','Access to #mvp-chat and Hope/Doom roles'],[30,'Hall of Fame','#4c50bc','Access to #hof-talk and previous benefits'],[40,'Legend','#62aad8',''],[50,'G.O.A.T.','#edd262','Access to #goat-barn'],[75,'Pels 12','#779fef','Previous rewards and more']];
+const OROLES=[
+  ['Team & Player Roles','Show off your favorite Pelicans players and other NBA teams in [[#roles]]. Player roles won\'t change your role color.'],
+  ['@Pelicans Tipoff Reminders','Get pinged right at tip-off for Pelicans games so you never miss a minute. Grab it in [[#roles]].'],
+  ['@Serious Chat','Join the serious discussion channel by adding it in [[#roles]]. Follow the rules pinned in [[#serious-squadron]] or you\'ll be removed from the channel.'],
+  ['@Last Message','Awarded to the final message every game in [[#gameday-discussion]]. You keep it until the next game\'s winner. Whoever has the most Last Messages at the end of the season keeps it through the off-season (ties go to a coin flip).'],
+  ['@Scenario of the Week','Most active member each week, posted in [[#weekly-winners]]. The member with the most wins at season\'s end keeps it through the off-season (ties go to a coin flip).'],
+  ['@Nitro Booster','The most prestigious role of them all. Boost the server and you immediately get a role above everyone else, access to [[#boosters]] to suggest emojis and features to the mods, a custom role color, and your own role icon from any server emoji. Boosts give everyone extra features like more emojis and better image quality.']
+];
+
+const CHANNELS=[
+  {g:'📌 Start Here',c:[['#rules','The server rules and what we expect from members. Read this first.'],['#roles','Pick your roles here. If you root for a team other than the Pelicans, grab the role that fits.'],['#announcements','Server updates and Pelicans news from the mods.'],['#channel-information','A guide to every channel in the server.']]},
+  {g:'🏀 Basketball',c:[['#smoothie-king-center','Our main chat. Talk about anything basketball here.'],['#gameday-discussion','Talk with other Pelicans fans live during games.'],['#schedule','The Pelicans schedule, kept up to date.'],['#news','Pelicans news, including signings, trades, and injury updates.']]},
+  {g:'💬 Off-Topic',c:[['#other-sports','Any sport other than basketball.'],['#entertainment','Music, movies, TV, video games, and similar topics.'],['#other-topics','Anything that doesn\'t fit another channel, like world events or food.'],['#memes','Post your best memes.']]},
+  {g:'🔊 Voice',c:[['Pelicans Discussion','The voice version of #smoothie-king-center.'],['Live Gameday Discussion','The voice version of #gameday-discussion. Hang out and watch games together.']]},
+  {g:'⚙️ Server',c:[['#suggestions','Ideas for new features or improvements to the server.'],['#bot-spam','Try out bot commands here so they don\'t clutter the other chats.']]}
+];
+
+
+/* Glossary: stat sites, how the server uses them, and their main stats */
+const SITES=[
+  {n:'Basketball Reference',u:'https://www.basketball-reference.com/teams/NOP/',use:'The encyclopedia. Quick access to every stat, like points, rebounds, and assists per game, for every player and season. Most fans basically live on here when looking at stats.',stats:[]},
+  {n:'Dunks & Threes',u:'https://dunksandthrees.com/',use:'The home of EPM, the all-in-one number the server cites most when arguing about how good a player really is.',stats:[
+    {t:'EPM',a:'Estimated Plus-Minus',d:'How many points per 100 possessions a player adds compared to an average player (0 is average). It starts with a guess from the box score, then checks that guess against what actually happened on the court with him out there, adjusting for his teammates and opponents. It\'s built to predict, so it\'s steadier than raw plus-minus, but it\'s noisy early in the season or for players who barely play.'},
+    {t:'Estimated Wins',a:'EWINS',d:'EPM plus playing time, turned into total wins added over a season.'}
+  ]},
+  {n:'Cleaning the Glass',u:'https://cleaningtheglass.com/',use:'A paid site that removes garbage time and ranks players against others at their position.',stats:[
+    {t:'Four Factors',a:'',d:'Shooting, turnovers, offensive rebounding, and free throws, the four things that decide most games.'},
+    {t:'Shooting by Location',a:'',d:'How often and how well a player shoots at the rim, from midrange, and from three.'},
+    {t:'Percentiles',a:'',d:'90th percentile means better than 90% of players at his position.'}
+  ]},
+  {n:'NBA.com Stats',u:'https://www.nba.com/stats',use:'The league\'s official stats, with tracking, lineup, and matchup data.',stats:[
+    {t:'Net Rating',a:'',d:'Points scored minus points allowed per 100 possessions. The quickest read on how good a team or lineup is.'},
+    {t:'TS%',a:'True Shooting Percentage',d:'Scoring efficiency that accounts for threes and free throws. Better than plain field goal percentage for comparing scorers.'},
+    {t:'Usage Rate',a:'USG%',d:'The share of a team\'s plays a player finishes while he\'s on the floor.'},
+    {t:'Lineups',a:'',d:'Net rating for every combination of players, to see which groups actually work.'}
+  ]},
+  {n:'BBall Index',u:'https://www.bball-index.com/',use:'Player profiles and skill grades, mostly paid.',stats:[
+    {t:'LEBRON',a:'',d:'An all-in-one impact metric like EPM, with extra adjustments for luck (like opponents getting hot from three).'},
+    {t:'Talent Grades',a:'',d:'Scores for specific skills, like playmaking and shooting.'}
+  ]}
+];
+
+/* ================= RENDERING ================= */
+const DIMS={"ad-jrue.jpg":[1024,803],"banner-rules.webp":[1400,400],"benson.jpg":[900,599],"cp3-playoffs.jpg":[1400,788],"dumars.jpg":[1024,577],"fears-queen.jpg":[1400,788],"glossary.jpg":[1200,675],"hornets-court.jpg":[1400,825],"katrina-aerial.jpg":[1400,883],"logo-red.jpg":[1170,1170],"s01.webp":[1386,656],"s02.webp":[544,736],"s03.webp":[1034,566],"s04.webp":[1296,1008],"s05.webp":[890,822],"s06.webp":[1830,510],"s07.webp":[1754,664],"s08.webp":[784,668],"s09.webp":[1610,650],"s10.webp":[1778,538],"s11.webp":[1366,488],"s12.webp":[1124,910],"s13.webp":[590,564],"team.jpg":[1600,900],"wings.png":[500,500],"zion.jpg":[452,678]};
+const dim=f=>DIMS[f]?` width="${DIMS[f][0]}" height="${DIMS[f][1]}"`:'';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=s=>s.replace(/\[\[report\]\]/g,'<span class="men">@DM To Report</span>').replace(/\[\[admin\]\]/g,'<span class="men admin">@Head Admin</span>').replace(/\[\[(#[\w-]+)\]\]/g,'<span class="men">$1</span>');
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+$$('.upd-t').forEach(e=>e.textContent='Last updated '+UPDATED);
+const wl=r=>{const [w,l]=r.split(/[–-]/);return `<span class="w">${esc(w)}</span>–<span class="l">${esc(l)}</span>`};
+function drawSeason(S){
+  const po=S.gbPlayoffs==='0'?`<b>In <i>a playoff spot</i></b>`:`<b>${esc(S.gbPlayoffs)} <i>games back<span class="pi"> of a playoff spot</span></i><span class="pi"><i> · ${S.gbPlayIn==='0'?'in the play-in':esc(S.gbPlayIn)+' back of play-in'}</i></span></b>`;
+  $('#season').innerHTML=`<div class="st"><small><span class="fl">${esc(S.label)}</span><span class="sh">Record</span></small><b>${wl(S.record)}</b></div>
+  <div class="st"><small><span class="fl">West Standing</span><span class="sh">West</span></small><b>${esc(S.west)} <i>of 15<span class="pi"> teams</span></i></b></div>
+  <div class="st"><small><span class="fl">Playoff Race</span><span class="sh">Playoffs</span></small>${po}</div>
+  <div class="st"><small><span class="fl">Last 10 Games</span><span class="sh">Last 10</span></small><b>${wl(S.last10)}</b><div class="dots">${[...S.last10Games].map(c=>`<span class="${c==='W'?'w':''}" title="${c==='W'?'Win':'Loss'}"></span>`).join('')}</div></div>
+  <div class="st asof">${esc(S.asOf)}</div>`;
+}
+drawSeason(SEASON);
+// season.json is refreshed automatically by the GitHub Action; the SEASON line above is the fallback
+fetch('season.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(d&&d.record)drawSeason({...SEASON,...d})}).catch(()=>{});
+$$('.joinLink').forEach(a=>{a.href=SERVER_LINK;a.target='_blank';a.rel='noopener'});
+$('#nav').innerHTML=PAGES.map(p=>`<a href="#${p.id}">${esc(p.label)}</a>`).join('');
+$('#sections').innerHTML=PAGES.slice(1).map(p=>`<a class="card" href="#${p.id}"><span class="th${p.fit?' fit':''}${p.tile?' tile':''}"${p.bg?` style="background:${p.bg}"`:''}>${p.tile?`<b>${esc(p.tile)}</b>`:`<img src="${p.img}" alt="" loading="lazy" decoding="async"${dim(p.img)}${p.pos?` style="object-position:${p.pos}"`:''}>`}</span><span><h3>${esc(p.label)}</h3><p>${esc(p.d)}</p></span></a>`).join('');
+
+const block=b=>b.p?`<p${b.p===P?' class="ph"':''}>${esc(b.p)}</p>`:b.img?`<figure class="fig${b.portrait?' portrait':''}"><img src="${b.img}" alt="${esc(b.cap||'')}" loading="lazy" decoding="async"${dim(b.img)}>${b.cap?`<figcaption>${esc(b.cap)}</figcaption>`:''}</figure>`:b.pair?`<figure class="pair">${b.pair.map(x=>`<img src="${x}" alt="" loading="lazy">`).join('')}${b.cap?`<figcaption>${esc(b.cap)}</figcaption>`:''}</figure>`:b.shot?`<figure class="shot">${b.shot.map((x,i)=>`<img src="${x}" alt="Discord chat screenshot: ${esc(b.cap||'')}" loading="lazy" decoding="async"${dim(x)} style="max-width:${Math.min(720,Math.max(380,Math.round(b.w[i]/1.6)))}px">`).join('')}${b.cap?`<figcaption>${esc(b.cap)}</figcaption>`:''}</figure>`:b.say?`<blockquote class="say"><p>${esc(b.say)}</p><cite>${esc(b.who||'')}</cite></blockquote>`:'';
+const article=(data,el,pre)=>el.innerHTML=data.map((c,i)=>`<section class="chap" id="${pre}${i}"><span class="kick">${esc(c.kick)}</span><h2>${esc(c.title)}</h2>${c.blocks.map(block).join('')}</section>`).join('');
+article(TIMELINE,$('#tlart'),'tl-');article(SERVER,$('#svart'),'sv-');
+$('#newm').innerHTML=NEW_MEMBERS.map(t=>`<li><span>${esc(t).replace('[[rules]]','<a href="#rules" data-go="r-rules">rules</a>').replace('[[roles]]','Check the <a href="#rules" data-go="r-roles">Roles section</a> of Rules &amp; Server Info to see how roles work.')}</span></li>`).join('');
+$('#tlintro').innerHTML=TL_INTRO.map(t=>`<p>${esc(t)}</p>`).join('');
+$('#toc').innerHTML=TIMELINE.map((c,i)=>`<li><button data-t="tl-${i}">${esc(c.title)}</button></li>`).join('');
+
+let n=0;
+$('#ruleList').innerHTML=RULES.map(r=>r.g?`<p class="grp">${esc(r.g)}</p>`:`<div class="rule"><span class="n">${++n}</span><div><p>${fmt(r.r)}</p>${r.ex?`<div class="ex">${r.ex.map(([k,t])=>`<span class="${k}"><b>${{y:'Fine:',x:'Not okay:',i:'Example:'}[k]}</b> ${fmt(esc(t))}</span>`).join('')}</div>`:''}</div></div>`).join('');
+$('#punish').innerHTML=`<div class="plist">${LADDER.map(([a,b])=>`<div class="prow"><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join('')}</div>
+  <p style="margin-top:20px">Warnings reset on Opening Night of each season. A warning (<code>?warn</code>) comes with any violation of the rules above, but a moderator can ban, kick, or mute without previous warnings if it's needed. If you think a punishment was unfair, message <span class="men">@DM To Report</span> to discuss or appeal it.</p>`;
+$('#rights').innerHTML=RIGHTS.map((g,i)=>`<p class="grp" style="margin-top:${i?36:0}px">${esc(g.g)}</p><ul class="rights">${g.items.map(t=>`<li>${fmt(t)}</li>`).join('')}</ul>`).join('');
+$('#levels').innerHTML=LEVELS.map(([l,name,c,perk])=>`<div class="lv"><span class="l">Level ${l}</span><div><span class="role" style="--c:${c}">@${esc(name)}</span>${perk?`<span class="p">${fmt(esc(perk).replace(/#([\w-]+)/g,'[[#$1]]'))}</span>`:''}</div></div>`).join('');
+$('#oroles').innerHTML=OROLES.map(([t,d])=>`<div class="ch"><b>${esc(t)}</b><span>${fmt(esc(d))}</span></div>`).join('');
+$('#channels').innerHTML=CHANNELS.map((g,i)=>`<p class="sub2" style="margin-top:${i?36:0}px">${g.g}</p>${g.c.map(([c,d])=>`<div class="ch"><b>${c.startsWith('#')?`<span class="men">${esc(c)}</span>`:esc(c)}</b><span>${esc(d)}</span></div>`).join('')}`).join('');
+
+const TABS=[['r-rules','Rules'],['r-punish','Punishments'],['r-rights','Your Rights'],['r-roles','Roles'],['r-channels','Channel Guide'],['r-mods','About the Mods']];
+$('#tabs').innerHTML=TABS.map(([id,t])=>`<button data-t="${id}">${t}</button>`).join('');
+const tabBtns=$$('#tabs button'),tabWrap=$('#tabs');
+const goTo=id=>{const el=$('#'+id);scrollTo({top:el.getBoundingClientRect().top+scrollY-112,behavior:reduce?'auto':'smooth'})};
+tabBtns.forEach(b=>b.onclick=()=>goTo(b.dataset.t));
+$$('#toc button').forEach(b=>b.onclick=()=>{const el=$('#'+b.dataset.t);scrollTo({top:el.getBoundingClientRect().top+scrollY-76,behavior:reduce?'auto':'smooth'})});
+const setTab=id=>tabBtns.forEach(b=>{const on=b.dataset.t===id;if(on&&!b.classList.contains('act')){b.classList.add('act');const l=b.offsetLeft-16;if(l<tabWrap.scrollLeft||l+b.offsetWidth>tabWrap.scrollLeft+tabWrap.clientWidth)tabWrap.scrollTo({left:l,behavior:'auto'})}else if(!on)b.classList.remove('act')});
+const tabObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)setTab(e.target.id)}),{rootMargin:'-35% 0px -60% 0px'});
+TABS.forEach(([id])=>tabObs.observe($('#'+id)));
+
+$('#sites').innerHTML=SITES.map(s=>`<section class="site"><div class="hd"><h2>${esc(s.n)}</h2><a href="${s.u}" target="_blank" rel="noopener">Visit ↗</a></div><p class="use">${esc(s.use)}</p>${s.stats.length?`<dl>${s.stats.map(t=>`<div><dt>${esc(t.t)}${t.a?`<span>${esc(t.a)}</span>`:''}</dt><dd>${esc(t.d)}</dd></div>`).join('')}</dl>`:''}</section>`).join('');
+
+$('#menu').onclick=()=>{const o=$('#nav').classList.toggle('open');$('#menu').setAttribute('aria-expanded',o)};
+$('#toTop').onclick=e=>{e.preventDefault();scrollTo({top:0,behavior:reduce?'auto':'smooth'})};
+const ids=PAGES.map(p=>p.id);
+function route(){let h=location.hash.slice(1);if(!ids.includes(h))h='home';
+  $$('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+h));
+  $$('#nav a').forEach(a=>a.getAttribute('href')==='#'+h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  $('#nav').classList.remove('open');scrollTo(0,0)}
+addEventListener('hashchange',route);route();
+document.addEventListener('click',e=>{const a=e.target.closest('a[data-go]');if(!a)return;e.preventDefault();const id=a.dataset.go;location.hash=a.getAttribute('href').slice(1);setTimeout(()=>goTo(id),50)});
+}
+</script>
+</body>
+</html>
